@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Signup | HealthCare Portal</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #5da8ff, #6e72fc);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 400px;
+    background: #fff;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  input,select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  input:focus {
+    border-color: #5da8ff;
+  }
+
+  button {
+    width: 100%;
+    background: linear-gradient(135deg, #5da8ff, #6e72fc);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #6e72fc, #5da8ff);
+  }
+
+  .links {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .links a {
+    color: #5da8ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Doctor Signup</h2>
+    <form action=" " method="POST">
+        {% csrf_token %}
+        <select name="user_select" id="">
+            <option value="Doctor">Doctor</option>
+            <option value="Paitent">Patient</option>
+        </select>
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="text" name="first_name" placeholder="First Name" required>
+      <input type="text" name="last_name" placeholder="Last Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <input type="submit" value="Signup">
+    </form>
+    <div class="links">
+      <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+      
+    </div>
+  </div>
+</body>
+</html>

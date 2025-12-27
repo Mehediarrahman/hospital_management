@@ -1,0 +1,96 @@
+{% extends "base/navbar.html" %}
+
+{% block body %}
+
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <style>
+    body {font-family: Arial, sans-serif;background: #f4f7fb;margin: 0;padding: 20px;}
+    h1 {text-align: center;color: #2d89ef;}
+    .form-container {background: #fff;padding: 20px;border-radius: 10px;box-shadow: 0 4px 10px rgba(0,0,0,0.1);max-width: 700px;margin: 20px auto;}
+    .form-group {margin-bottom: 15px;}
+    label {display: block;font-weight: bold;margin-bottom: 5px;}
+    input, select, textarea {width: 100%;padding: 10px;border: 1px solid #ddd;border-radius: 5px;}
+    input:focus, select:focus, textarea:focus {border-color: #2d89ef;}
+    button {background: #2d89ef;color: #fff;padding: 10px 15px;border: none;border-radius: 5px;cursor: pointer;font-weight: bold;margin-top: 10px;}
+    button:hover {background: #1e5cad;}
+    .table-container {margin-top: 30px;max-width: 1000px;margin-left: auto;margin-right: auto;}
+    table {width: 100%;border-collapse: collapse;background: white;border-radius: 10px;overflow: hidden;box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+    th, td {padding: 12px;border-bottom: 1px solid #ddd;text-align: left;}
+    th {background: #2d89ef;color: white;text-transform: uppercase;}
+    tr:hover {background: #f1f1f1;}
+  </style>
+<body>
+    
+
+ <h1>Patient Page</h1>
+
+  <!-- Form -->
+  <div class="form-container">
+    <form action=" " method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="patName">Patient Name</label>
+        <input type="text" id="patient_name" value="{{patient_edit.name}}" name="patient_name" placeholder="Enter Patient Name">
+      </div>
+      <div class="form-group">
+        <label for="doctor">Doctor</label>
+        <select id="doctor" name="patient_doctor_id">
+          <option value="">-- Select Doctor --</option>
+        {% for i in doctors  %}        
+           <option value="{{i.id}}" {% if patient_edit.doctor.id == i.id %}
+          selected
+        {% endif %}>{{i.name}}</option>
+        {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" value="{{patient_edit.age}}"  name="patient_age" placeholder="Enter Age">
+      </div>
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="patient_gender">
+          <option value="">-- Select Gender --</option>
+          <option value="Male" {% if patient_edit.gender == 'Male' %}
+            selected
+          {% endif %}>Male</option>
+          <option value="Female" {% if patient_edit.gender == 'Female' %}
+            selected
+          {% endif %}>Female</option>
+          <option value="Other" {% if patient_edit.gender == 'Other'  %}
+            selected
+          {% endif %}>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" value="{{patient_edit.phone}}" name="patient_phone" placeholder="Enter Phone Number">
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" rows="2" name="patient_address"  placeholder="Enter Address">{{patient_edit.address}}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="">Upload new Image</label>
+        <input type="file" name="patient_new_image" id="">
+      </div>
+      
+      <div class="form-group">
+        <label for="">Current Image</label>
+       
+        {% if patient_edit %}
+        <img src="{{patient_edit.patient_image.url}}" width="70px" height="70px" alt="">
+        {% endif %}
+        
+        <input type="text" name="patient_old_image" value="{{patient_edit.patient_image}}">
+        
+      </div>
+      <button type="submit">Edit Patient</button>
+    </form>
+  </div>
+  </body>
+{% endblock body %}
+
